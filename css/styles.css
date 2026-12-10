@@ -1,0 +1,1554 @@
+/* ==========================================================================
+   MEZCAL REY CAMPERO — EDICIÓN ESPECIAL DÍA DE MUERTOS
+   Dirección de Arte: Papel Pergamino Claro, Imprenta Tradicional Mexicana
+   y Grabado Botánico (La Etiqueta Cobrando Vida — 100% Modo Claro)
+   ========================================================================== */
+
+:root {
+  /* Fondos de papel algodón y pergamino */
+  --paper-parchment: #F4ECD8;
+  --paper-ivory: #FBF7EE;
+  --paper-warm: #EDE2C8;
+
+  /* Tintas principales */
+  --ink-agave: #2E4C3E;
+  --ink-agave-dark: #22392E;
+  --ink-sepia: #2A2118;
+  --ink-sepia-soft: #5C5042;
+
+  /* Acentos cálidos y botánicos de la etiqueta */
+  --accent-ochre: #C59B43;
+  --accent-terracotta: #C96426;
+  --accent-olive: #637A58;
+
+  /* Líneas y marcos */
+  --border-agave: rgba(46, 76, 62, 0.45);
+  --border-ochre: rgba(197, 155, 67, 0.65);
+  --border-soft: rgba(42, 33, 24, 0.16);
+
+  /* Tipografía editorial de imprenta */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container-max: 1180px;
+  --header-height: 76px;
+  --ease-print: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ==========================================================================
+   RESET Y BASE (LIENZO PERGAMINO CLARO)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper-parchment);
+  color: var(--ink-sepia);
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--ink-sepia);
+  background-color: var(--paper-parchment);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-locked,
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ==========================================================================
+   LIENZO 3D TRANSPARENTE Y GRANO DE PAPEL ALGODÓN
+   ========================================================================== */
+.scene-3d {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   MARCO PERIMETRAL DE ETIQUETA (DOBLE LÍNEA + PUNTEADO + ESQUINAS)
+   ========================================================================== */
+.label-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--paper-ivory);
+  border: 1.5px solid var(--ink-agave);
+  padding: clamp(2rem, 4.8vw, 4rem);
+  box-shadow: 0 10px 28px rgba(42, 33, 24, 0.06);
+}
+
+.label-frame::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dotted var(--accent-ochre);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.paper-panel {
+  background-color: var(--paper-parchment);
+}
+
+.paper-panel--ivory {
+  background-color: var(--paper-ivory);
+}
+
+/* Todo el contenido interno por encima de la marca de agua animada */
+.paper-panel > :not(.jaguar-stage):not(.frame-corner) {
+  position: relative;
+  z-index: 2;
+}
+
+.frame-corner {
+  position: absolute;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  border-color: var(--accent-terracotta);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.frame-corner--tl { top: 4px; left: 4px; border-top-width: 2px; border-left-width: 2px; }
+.frame-corner--tr { top: 4px; right: 4px; border-top-width: 2px; border-right-width: 2px; }
+.frame-corner--bl { bottom: 4px; left: 4px; border-bottom-width: 2px; border-left-width: 2px; }
+.frame-corner--br { bottom: 4px; right: 4px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ==========================================================================
+   TIPOGRAFÍA DE IMPRENTA, BLOQUES VERDE AGAVE Y DIVISORES PUNTEADOS
+   ========================================================================== */
+.kicker-tag {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-ochre);
+}
+
+.title-banner {
+  display: inline-block;
+  padding: 0.42rem 1.15rem;
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink-agave);
+  outline: 1px dotted var(--accent-ochre);
+  outline-offset: 3px;
+}
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+  text-align: center;
+}
+
+.section-title {
+  margin-top: 1.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--ink-agave);
+}
+
+.section-title--left {
+  text-align: left;
+}
+
+.section-intro {
+  margin-top: 0.95rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.55;
+  color: var(--ink-sepia-soft);
+}
+
+.dotted-rule {
+  border: 0;
+  border-top: 1px dotted var(--accent-ochre);
+  margin-block: 1.5rem;
+}
+
+.dotted-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 260px;
+  margin: 1.4rem auto;
+  color: var(--accent-terracotta);
+}
+
+.dotted-ornament--left {
+  margin: 1.35rem 0;
+  max-width: 210px;
+}
+
+.dotted-ornament span {
+  flex: 1;
+  border-top: 1px dotted var(--accent-ochre);
+}
+
+.dotted-ornament i {
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   FONDO VIVO DE JAGUARES GUARDIANES DETRÁS DEL CONTENIDO (img/video_1.mp4)
+   Marca de agua animada de gran formato fundida sobre el papel pergamino
+   ========================================================================== */
+.jaguar-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 1.15s var(--ease-print);
+}
+
+.jaguar-stage.is-visible {
+  opacity: 0.19;
+}
+
+.jaguar-stage.is-unavailable {
+  display: none;
+}
+
+.jaguar-stage__canvas {
+  display: block;
+  width: 96%;
+  max-width: 100%;
+  max-height: 92%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.jaguar-stage__video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Respaldo discreto si el navegador bloquea lectura de píxeles en file:// */
+.jaguar-stage.is-fallback-vignette.is-visible {
+  opacity: 0.13;
+}
+
+.jaguar-stage.is-fallback-vignette .jaguar-stage__canvas {
+  display: none;
+}
+
+.jaguar-stage.is-fallback-vignette .jaguar-stage__video {
+  position: relative;
+  width: 94%;
+  height: auto;
+  max-height: 90%;
+  object-fit: contain;
+  opacity: 1;
+  display: block;
+}
+
+/* Botones de imprenta */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink-agave);
+  transition: background-color 0.35s var(--ease-print), color 0.35s var(--ease-print), border-color 0.35s var(--ease-print);
+}
+
+.btn--green {
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+  border-color: var(--ink-agave);
+}
+
+.btn--green:hover {
+  background-color: var(--ink-agave-dark);
+  border-color: var(--ink-agave-dark);
+}
+
+.btn--terracotta {
+  background-color: transparent;
+  color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+}
+
+.btn--terracotta:hover {
+  background-color: var(--accent-terracotta);
+  color: var(--paper-ivory);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--ink-agave);
+  border-color: var(--ink-agave);
+}
+
+.btn--outline:hover {
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+}
+
+.btn--sm {
+  padding: 0.62rem 1.2rem;
+  font-size: 0.66rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   1. AGE GATE (+18) EN PAPEL PERGAMINO
+   ========================================================================== */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: rgba(244, 236, 216, 0.96);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.75s var(--ease-print), visibility 0.75s var(--ease-print);
+}
+
+.age-gate.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.age-gate__sheet {
+  width: min(100%, 510px);
+  text-align: center;
+  background-color: var(--paper-ivory);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.age-gate__engraving {
+  width: 90px;
+  margin: 0 auto 1rem;
+}
+
+.age-gate__brand {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-agave);
+}
+
+.age-gate__edition {
+  margin-top: 0.25rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.22rem;
+  color: var(--accent-terracotta);
+}
+
+.age-gate__question {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ink-sepia);
+  margin-bottom: 1.65rem;
+}
+
+.age-gate__actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.age-gate__denied {
+  padding: 1.15rem;
+  border: 1px dotted var(--accent-terracotta);
+  background-color: var(--paper-parchment);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.age-gate__legal {
+  margin-top: 1.75rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink-sepia-soft);
+}
+
+/* ==========================================================================
+   CABECERA EDITORIAL FIJA (PAPEL PERGAMINO)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 100;
+  background-color: rgba(244, 236, 216, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-ochre);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.masthead__brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-agave);
+}
+
+.masthead__sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-top: 0.2rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav__link {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-sepia);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  color: var(--ink-agave);
+  border-bottom-color: var(--accent-terracotta);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid var(--ink-agave);
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--ink-agave);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-nav {
+  background-color: var(--paper-ivory);
+  border-bottom: 1.5px solid var(--ink-agave);
+  padding: 1.25rem 1.5rem 1.85rem;
+}
+
+.mobile-nav nav {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mobile-nav__link {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-agave);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dotted var(--accent-ochre);
+}
+
+/* ==========================================================================
+   2. HERO EDITORIAL — PORTADA DE CARTEL (img/IMG_6072.jpg)
+   ========================================================================== */
+.broadsheet {
+  padding-top: calc(var(--header-height) + 1.25rem);
+}
+
+.hero-sheet {
+  overflow: hidden;
+}
+
+.watermark-botanical {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+.watermark-botanical--hero {
+  width: 310px;
+  top: -35px;
+  right: -35px;
+}
+
+.broadsheet-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px dotted var(--accent-ochre);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero__title {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.05em;
+  color: var(--ink-agave);
+}
+
+.hero__subtitle {
+  margin-top: 0.85rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  color: var(--accent-terracotta);
+}
+
+.hero__poem {
+  max-width: 520px;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--ink-sepia);
+}
+
+.hero-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px dotted var(--accent-ochre);
+  border-bottom: 1px dotted var(--accent-ochre);
+}
+
+.hero-ledger dt {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+  margin-bottom: 0.2rem;
+}
+
+.hero-ledger dd {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-agave);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+/* Botella protagonista libre (img/producto.png) sin recuadro ni marco */
+.hero__product {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-bottle-stage {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: clamp(470px, 58vw, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.hero-bottle-stage__halo {
+  position: absolute;
+  width: min(94%, 430px);
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-bottle-parallax {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  will-change: transform;
+}
+
+.hero-bottle-tilt {
+  display: inline-flex;
+  justify-content: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-bottle__img {
+  width: auto;
+  max-height: clamp(460px, 56vw, 640px);
+  object-fit: contain;
+  /* Sombra suave realista integrada al papel pergamino */
+  filter: drop-shadow(0 20px 26px rgba(42, 33, 24, 0.22)) drop-shadow(0 5px 10px rgba(42, 33, 24, 0.14));
+  animation: bottleBreath 6.5s ease-in-out infinite;
+}
+
+.hero-bottle-stage__shadow {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  height: 32px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(42, 33, 24, 0.28) 0%, rgba(42, 33, 24, 0.12) 45%, transparent 75%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+@keyframes bottleBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.postcard-3d {
+  width: 100%;
+  perspective: 1200px;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.archival-photo {
+  width: min(100%, 455px);
+  margin-inline: auto;
+  background-color: var(--paper-parchment);
+  border: 1px solid var(--accent-ochre);
+  padding: 0.7rem;
+}
+
+.archival-photo__inner {
+  border: 1px solid var(--ink-agave);
+  overflow: hidden;
+  background-color: var(--paper-warm);
+}
+
+.archival-photo__inner img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.archival-photo--compact {
+  width: 100%;
+}
+
+.photo-subtitle {
+  padding-top: 0.7rem;
+  text-align: center;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-sepia-soft);
+}
+
+.photo-subtitle--center {
+  margin-top: 0.25rem;
+}
+
+/* Sellos circulares vintage */
+.vintage-stamp {
+  width: 138px;
+  height: 138px;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.vintage-stamp svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vintage-stamp--hero {
+  position: absolute;
+  left: -6px;
+  bottom: 22px;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   3. INFOGRAFÍA ARTESANAL ("EL ESPÍRITU DEL AGAVE" — img/IMG_6080.jpg)
+   ========================================================================== */
+.infographic-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: start;
+}
+
+.info-block__bar {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.info-block__bar--terracotta {
+  background-color: var(--accent-terracotta);
+}
+
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ink-agave);
+  margin-bottom: 0.5rem;
+}
+
+.info-block p {
+  font-size: 0.92rem;
+  color: var(--ink-sepia);
+  line-height: 1.75;
+}
+
+.craft-steps {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.craft-steps li {
+  padding-left: 1rem;
+  position: relative;
+}
+
+.craft-steps li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--accent-terracotta);
+  font-size: 0.72rem;
+}
+
+.agave-engraving-card {
+  padding: 1.25rem;
+  background-color: rgba(251, 247, 238, 0.84);
+  border: 1px solid var(--border-ochre);
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.agave-svg {
+  width: min(100%, 290px);
+  margin-inline: auto;
+}
+
+.agave-engraving-card__label {
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-olive);
+}
+
+.agave-engraving-card__label em {
+  font-family: var(--font-editorial);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  color: var(--ink-agave);
+}
+
+.tasting-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.tasting-card {
+  padding: 1.4rem;
+  background-color: rgba(251, 247, 238, 0.84);
+  border: 1px dotted var(--accent-ochre);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tasting-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.tasting-list > div {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px dotted var(--border-soft);
+}
+
+.tasting-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tasting-list dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-agave);
+  margin-bottom: 0.2rem;
+}
+
+.tasting-list dd {
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--ink-sepia);
+}
+
+/* ==========================================================================
+   4. LOS GUARDIANES DEL BOSQUE — MEDALLÓN ARQUEADO OSCURO (img/Jaguares.png)
+   ========================================================================== */
+.guardians__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.guardians__medallion-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Medallón arqueado en papel pergamino cálido con doble borde ocre */
+.arch-medallion {
+  width: min(100%, 400px);
+  margin-inline: auto;
+  padding: 12px;
+  border-radius: 999px 999px 14px 14px;
+  background-color: var(--paper-ivory);
+  border: 2px solid var(--accent-ochre);
+  box-shadow: 0 12px 28px rgba(42, 33, 24, 0.08);
+}
+
+.arch-medallion__inner {
+  padding: 1.75rem 1.35rem 1.35rem;
+  border-radius: 999px 999px 8px 8px;
+  background-color: var(--paper-parchment);
+  border: 1.5px dotted var(--accent-ochre);
+  overflow: hidden;
+}
+
+.arch-medallion__inner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(42, 33, 24, 0.1));
+}
+
+.editorial-lead {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+  line-height: 1.48;
+  color: var(--ink-agave);
+  margin-bottom: 1.15rem;
+}
+
+.editorial-body {
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--ink-sepia);
+}
+
+.symbol-triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px dotted var(--accent-ochre);
+}
+
+.symbol-pill {
+  padding: 1rem 0.9rem;
+  background-color: rgba(244, 236, 216, 0.82);
+  border: 1px solid var(--border-ochre);
+}
+
+.symbol-pill__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.symbol-pill h4 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ink-agave);
+  margin-bottom: 0.25rem;
+}
+
+.symbol-pill p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-sepia-soft);
+}
+
+/* ==========================================================================
+   5. EL RITUAL Y GALERÍA DEL BOSQUE Y EL AGUA
+   ========================================================================== */
+.ritual-diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.ritual-diptych__center {
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.ritual-diptych__center h3 {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--ink-agave);
+  line-height: 1.22;
+}
+
+.ritual-diptych__center p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ink-sepia);
+  margin-bottom: 1rem;
+}
+
+.botanical-quote {
+  margin-top: 1.4rem;
+  padding: 1.15rem;
+  background-color: var(--paper-parchment);
+  border-top: 1px dotted var(--accent-ochre);
+  border-bottom: 1px dotted var(--accent-ochre);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.48;
+  color: var(--ink-agave);
+}
+
+/* Galería fotográfica impresa (6 fotografías limpias en cuadrícula 3x2) */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.album-card {
+  background-color: var(--paper-parchment);
+  border: 1px solid var(--border-ochre);
+  padding: 0.6rem;
+  perspective: 1100px;
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: border-color 0.35s ease;
+}
+
+.album-card:hover {
+  border-color: var(--ink-agave);
+}
+
+.album-card__btn {
+  display: block;
+  width: 100%;
+}
+
+.album-card__photo {
+  overflow: hidden;
+  border: 1px solid rgba(46, 76, 62, 0.35);
+  background-color: var(--paper-warm);
+}
+
+.album-card__photo img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s var(--ease-print);
+}
+
+.album-card:hover .album-card__photo img {
+  transform: scale(1.035);
+}
+
+.album-card__sub {
+  padding-top: 0.65rem;
+  text-align: center;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--ink-sepia-soft);
+}
+
+.edition-cta {
+  margin-top: 3rem;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  background-color: rgba(244, 236, 216, 0.82);
+  border: 1px dotted var(--accent-ochre);
+}
+
+.edition-cta h3 {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  color: var(--ink-agave);
+}
+
+.edition-cta p {
+  margin: 0.65rem auto 1.65rem;
+  max-width: 560px;
+  font-size: 0.92rem;
+  color: var(--ink-sepia-soft);
+}
+
+/* ==========================================================================
+   MODAL DE SOLICITUD Y LIGHTBOX EN PAPEL CLARO
+   ========================================================================== */
+.modal,
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal[hidden],
+.lightbox[hidden] {
+  display: none;
+}
+
+.modal__backdrop,
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(42, 33, 24, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.modal__sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  background-color: var(--paper-ivory);
+  padding: clamp(1.85rem, 4vw, 2.75rem);
+}
+
+.modal__close,
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink-agave);
+  background-color: var(--paper-ivory);
+  color: var(--ink-agave);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.modal__close:hover,
+.lightbox__close:hover {
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+}
+
+.modal__title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: var(--ink-agave);
+}
+
+.modal__intro {
+  margin-top: 0.45rem;
+  margin-bottom: 1.45rem;
+  font-size: 0.88rem;
+  color: var(--ink-sepia-soft);
+}
+
+.parchment-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 0.85rem;
+}
+
+.parchment-form label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-agave);
+}
+
+.parchment-form input,
+.parchment-form select,
+.parchment-form textarea {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  background-color: var(--paper-parchment);
+  border: 1px solid var(--border-ochre);
+  color: var(--ink-sepia);
+  font-size: 0.88rem;
+}
+
+.parchment-form input:focus,
+.parchment-form select:focus,
+.parchment-form textarea:focus {
+  outline: none;
+  border-color: var(--ink-agave);
+}
+
+.reserve-done {
+  text-align: center;
+  padding-block: 1rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.reserve-done h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--ink-agave);
+}
+
+.reserve-done p {
+  font-size: 0.9rem;
+  color: var(--ink-sepia);
+}
+
+/* Lightbox en papel marfil con subtítulo editorial */
+.lightbox__sheet {
+  position: relative;
+  z-index: 3;
+  max-width: min(92vw, 940px);
+  padding: 0.95rem 0.95rem 1.15rem;
+  background-color: var(--paper-ivory);
+  border: 1.5px solid var(--ink-agave);
+  outline: 1px dotted var(--accent-ochre);
+  outline-offset: -7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox__sheet img {
+  max-height: 76vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--border-ochre);
+}
+
+.lightbox__caption {
+  margin-top: 0.8rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-agave);
+  text-align: center;
+}
+
+.lightbox__nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink-agave);
+  background-color: var(--paper-ivory);
+  color: var(--ink-agave);
+  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lightbox__nav:hover {
+  background-color: var(--ink-agave);
+  color: var(--paper-ivory);
+}
+
+.lightbox__nav--prev { left: 1.25rem; }
+.lightbox__nav--next { right: 1.25rem; }
+
+/* ==========================================================================
+   7. FOOTER DE ETIQUETA (MARCO PUNTEADO)
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.footer-frame {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background-color: var(--paper-ivory);
+  border: 1px dotted var(--ink-agave);
+  outline: 1px solid var(--border-ochre);
+  outline-offset: 5px;
+}
+
+.footer-frame__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.footer-frame__brand {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-agave);
+}
+
+.footer-frame__house {
+  margin-top: 0.35rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-sepia);
+}
+
+.footer-frame__place {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  color: var(--accent-olive);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-frame__specs {
+  text-align: right;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--ink-sepia-soft);
+}
+
+.footer-frame__legal {
+  text-align: center;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.footer-frame__warning {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink-agave);
+}
+
+.footer-frame__origin {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent-terracotta);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ritual-diptych {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ritual-diptych__center {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 920px) {
+  .site-nav,
+  .site-header__actions .btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .hero__grid,
+  .infographic-poster,
+  .guardians__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__product {
+    order: -1;
+  }
+
+  .hero-bottle-stage {
+    min-height: 410px;
+  }
+
+  .vintage-stamp--hero {
+    width: 112px;
+    height: 112px;
+    left: 6px;
+    bottom: 14px;
+  }
+
+  .symbol-triad {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-frame__specs {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.5rem, var(--container-max));
+  }
+
+  .label-frame {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .hero-ledger,
+  .tasting-split,
+  .ritual-diptych,
+  .album-grid,
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .lightbox__nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.35rem;
+  }
+
+  .lightbox__nav--prev { left: 0.5rem; }
+  .lightbox__nav--next { right: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-bottle__img {
+    animation: none;
+  }
+}

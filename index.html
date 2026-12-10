@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Mezcal Rey Campero — Edición Especial Día de Muertos. Mezcal Artesanal Joven Espadín (Agave angustifolia), 700 ml, 38% Alc. Vol., NOM-070-SCFI-2016, Lote L 004 26. Oaxaca de Juárez, México." />
+  <meta name="theme-color" content="#F4ECD8" />
+  <title>Mezcal Rey Campero — Edición Especial Día de Muertos · Espadín Joven</title>
+
+  <!-- Google Fonts: Imprenta Serif + Cursiva Clásica + Sans Técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="is-locked">
+
+  <!-- =====================================================================
+       PARTÍCULAS BOTÁNICAS 3D (THREE.JS SOBRE PAPEL PERGAMINO TRANSPARENTE)
+       ===================================================================== -->
+  <canvas id="scene-3d" class="scene-3d" aria-hidden="true"></canvas>
+
+  <!-- Textura sutil de grano de papel algodón / pergamino antiguo -->
+  <div class="paper-texture" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. VERIFICACIÓN DE EDAD (+18) EN PAPEL PERGAMINO CON DOBLE MARCO
+       ===================================================================== -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+    <div class="age-gate__sheet label-frame">
+      <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+      <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+      <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+      <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+      <!-- Grabado botánico de maguey en tinta verde agave -->
+      <div class="age-gate__engraving" aria-hidden="true">
+        <svg viewBox="0 0 96 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 60V12" stroke="#2E4C3E" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M48 56C43 40 34 26 20 18C32 30 39 42 44 58" stroke="#2E4C3E" stroke-width="1.3"
+            fill="rgba(99,122,88,0.12)" />
+          <path d="M48 56C53 40 62 26 76 18C64 30 57 42 52 58" stroke="#2E4C3E" stroke-width="1.3"
+            fill="rgba(99,122,88,0.12)" />
+          <path d="M48 58C36 48 22 42 8 40C22 47 34 52 44 60" stroke="#637A58" stroke-width="1.2" />
+          <path d="M48 58C60 48 74 42 88 40C74 47 62 52 52 60" stroke="#637A58" stroke-width="1.2" />
+          <path d="M48 10L51 18L48 22L45 18L48 10Z" fill="#C96426" />
+          <circle cx="48" cy="60" r="3" fill="#C59B43" />
+        </svg>
+      </div>
+
+      <p class="kicker-tag">Oaxaca de Juárez · Denominación de Origen Protegida</p>
+      <h2 id="age-gate-title" class="age-gate__brand">MEZCAL REY CAMPERO</h2>
+      <p class="age-gate__edition">Edición Especial Día de Muertos · Espadín Joven</p>
+
+      <div class="dotted-ornament" aria-hidden="true">
+        <span></span><i>❖</i><span></span>
+      </div>
+
+      <p class="age-gate__question">
+        Para descubrir esta edición especial y el Lote <strong>L 004 26</strong>, confirma que eres mayor de edad legal
+        para consumir bebidas alcohólicas.
+      </p>
+
+      <div id="age-gate-actions" class="age-gate__actions">
+        <button type="button" id="btn-age-confirm" class="btn btn--green">Soy mayor de 18 años</button>
+        <button type="button" id="btn-age-exit" class="btn btn--outline">Salir</button>
+      </div>
+
+      <div id="age-gate-denied" class="age-gate__denied" hidden>
+        <p>El acceso a este contenido está reservado exclusivamente para mayores de 18 años.</p>
+        <button type="button" id="btn-age-retry" class="btn btn--outline btn--sm">Volver</button>
+      </div>
+
+      <p class="age-gate__legal">
+        EL ABUSO EN EL CONSUMO DE ESTE PRODUCTO ES NOCIVO PARA LA SALUD
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CABECERA EDITORIAL DE IMPRENTA
+       ===================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="masthead" aria-label="Mezcal Rey Campero — Inicio">
+        <span class="masthead__brand">REY CAMPERO</span>
+        <span class="masthead__sub">Espadín Joven</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#infografia" class="site-nav__link">El Agave</a>
+        <a href="#guardianes" class="site-nav__link">Los Guardianes</a>
+        <a href="#cronica" class="site-nav__link">Bosque y Agua</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn btn--green btn--sm" data-open-reserve>Solicitar Edición</button>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"
+          aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <nav aria-label="Menú móvil">
+        <a href="#infografia" class="mobile-nav__link">· El Espíritu del Agave</a>
+        <a href="#guardianes" class="mobile-nav__link">· Los Guardianes del Bosque</a>
+        <a href="#cronica" class="mobile-nav__link">· El Ritual y Galería</a>
+        <button type="button" class="btn btn--green btn--full" data-open-reserve>Solicitar Edición Limitada</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="broadsheet">
+
+    <!-- =====================================================================
+         2. HERO EDITORIAL — BOTELLA PROTAGONISTA LIBRE (img/producto.png)
+         ===================================================================== -->
+    <section id="hero" class="hero section">
+      <div class="container">
+        <div class="label-frame hero-sheet">
+          <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+          <!-- Cinta superior estilo etiqueta -->
+          <div class="broadsheet-ribbon reveal-hero">
+            <span>DESTILADORA DE MEZCAL SÁNCHEZ Y ASOCIADOS</span>
+            <span>OAXACA, MÉXICO</span>
+          </div>
+
+          <div class="hero__grid">
+            <!-- Columna de portada tipográfica -->
+            <div class="hero__editorial">
+              <div class="title-banner reveal-hero">EDICIÓN ESPECIAL DÍA DE MUERTOS</div>
+
+              <h1 class="hero__title reveal-hero">
+                MEZCAL<br />REY CAMPERO
+              </h1>
+
+              <p class="hero__subtitle reveal-hero">
+                Espadín Joven · <em>Agave angustifolia</em>
+              </p>
+
+              <div class="dotted-ornament dotted-ornament--left reveal-hero" aria-hidden="true">
+                <span></span><i>✿</i><span></span>
+              </div>
+
+              <p class="hero__poem reveal-hero">
+                Nacido en el silencio del bosque oaxaqueño y vestido en papel pergamino de antaño. Una sola botella
+                artesanal para honrar el altar, la tierra húmeda y la memoria de quienes regresan.
+              </p>
+
+              <!-- Ficha rápida de portada -->
+              <dl class="hero-ledger reveal-hero">
+                <div>
+                  <dt>Contenido Neto</dt>
+                  <dd>700 ml</dd>
+                </div>
+                <div>
+                  <dt>Graduación</dt>
+                  <dd>38% Alc. Vol.</dd>
+                </div>
+                <div>
+                  <dt>Registro</dt>
+                  <dd>Lote L 004 26</dd>
+                </div>
+              </dl>
+
+              <div class="hero__actions reveal-hero">
+                <a href="#infografia" class="btn btn--green">Descubrir la Edición</a>
+                <button type="button" class="btn btn--terracotta" data-open-reserve>Solicitar Edición Limitada</button>
+              </div>
+            </div>
+
+            <!-- Columna protagonista: Botella libre (sin recuadro) con 3D y sombra realista en la base -->
+            <div class="hero__product reveal-hero">
+              <div class="hero-bottle-stage">
+                <!-- Halo botánico muy sutil detrás de la botella -->
+                <svg class="hero-bottle-stage__halo" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+                  <circle cx="190" cy="190" r="176" stroke="#C59B43" stroke-opacity="0.45" stroke-width="1"
+                    stroke-dasharray="3 6" />
+                  <circle cx="190" cy="190" r="146" stroke="#2E4C3E" stroke-opacity="0.2" stroke-width="1" />
+                  <path d="M190 8L194 20L190 26L186 20L190 8Z" fill="#C96426" opacity="0.65" />
+                  <path d="M190 372L194 360L190 354L186 360L190 372Z" fill="#C96426" opacity="0.65" />
+                </svg>
+
+                <!-- Botella libre con inclinación 3D y parallax al scroll -->
+                <div class="hero-bottle-parallax" data-hero-bottle-parallax>
+                  <div class="hero-bottle-tilt" data-card-tilt>
+                    <img src="img/producto.png" alt="Botella Mezcal Rey Campero Edición Especial Día de Muertos 700 ml"
+                      class="hero-bottle__img" loading="eager" />
+                  </div>
+                </div>
+
+                <!-- Sombra elíptica realista apoyada sobre el papel -->
+                <div class="hero-bottle-stage__shadow" aria-hidden="true"></div>
+
+                <!-- Sello circular vintage verde agave con rotación al hacer scroll -->
+                <div class="vintage-stamp vintage-stamp--hero" data-scroll-spin="1"
+                  aria-label="Sello: 100% Agave Espadín · 38% Alc. Vol. · 700 ml">
+                  <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="80" cy="80" r="76" fill="#2E4C3E" />
+                    <circle cx="80" cy="80" r="69" fill="none" stroke="#F4ECD8" stroke-width="1"
+                      stroke-dasharray="2.5 3.5" />
+                    <circle cx="80" cy="80" r="46" fill="none" stroke="#C59B43" stroke-width="1" />
+                    <defs>
+                      <path id="stamp-ring-hero" d="M 80, 80 m -56, 0 a 56,56 0 1,1 112,0 a 56,56 0 1,1 -112,0" />
+                    </defs>
+                    <text fill="#FBF7EE" font-family="Lato, sans-serif" font-size="8.6" font-weight="700"
+                      letter-spacing="2.4">
+                      <textPath href="#stamp-ring-hero" startOffset="2%">100% AGAVE ESPADÍN • MEZCAL ARTESANAL •
+                      </textPath>
+                    </text>
+                    <text x="80" y="75" text-anchor="middle" fill="#FBF7EE" font-family="Playfair Display, serif"
+                      font-size="16" font-weight="700">700 ML</text>
+                    <text x="80" y="94" text-anchor="middle" fill="#C59B43" font-family="Lato, sans-serif"
+                      font-size="9.5" font-weight="700" letter-spacing="1.4">38% ALC. VOL.</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INFOGRAFÍA ARTESANAL ("EL ESPÍRITU DEL AGAVE" — img/IMG_6080.jpg)
+         ===================================================================== -->
+    <section id="infografia" class="infographic section">
+      <div class="container">
+        <div class="label-frame paper-panel">
+          <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+          <!-- Animación de los Jaguares Guardianes caminando sobre el pergamino -->
+          <div class="jaguar-stage" data-jaguar-video aria-hidden="true">
+            <canvas class="jaguar-stage__canvas"></canvas>
+            <video
+              class="jaguar-stage__video"
+              src="img/video_1.mp4"
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+
+          <header class="section-head reveal-up">
+            <span class="title-banner">· INFOGRAFÍA BOTÁNICA Y ARTESANAL</span>
+            <h2 class="section-title">El Espíritu del Agave</h2>
+            <p class="section-intro">
+              Origen oaxaqueño, especie de maguey, oficio manual sin máquinas y notas sensoriales de esta edición
+              conmemorativa.
+            </p>
+            <div class="dotted-ornament" aria-hidden="true">
+              <span></span>
+              <svg width="26" height="22" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M13 2C8.5 2 5 5.2 5 9.5C5 12.1 6.4 14.3 8.5 15.4V18.5C8.5 19.3 9.2 20 10 20H16C16.8 20 17.5 19.3 17.5 18.5V15.4C19.6 14.3 21 12.1 21 9.5C21 5.2 17.5 2 13 2Z"
+                  stroke="#2E4C3E" stroke-width="1.2" />
+                <circle cx="10" cy="9.8" r="1.6" fill="#C96426" />
+                <circle cx="16" cy="9.8" r="1.6" fill="#C96426" />
+                <path d="M13 12L12.1 13.8H13.9L13 12Z" fill="#2E4C3E" />
+                <path d="M11 17V19.5M13 17V19.5M15 17V19.5" stroke="#2E4C3E" stroke-width="1" />
+              </svg>
+              <span></span>
+            </div>
+          </header>
+
+          <!-- Infografía en 2 columnas -->
+          <div class="infographic-poster">
+            <div class="info-col reveal-up">
+              <article class="info-block">
+                <div class="info-block__bar">· ORIGEN PROTEGIDO</div>
+                <h3>Oaxaca de Juárez, México</h3>
+                <p>
+                  Elaborado por <strong>Destiladora de Mezcal Sánchez y Asociados</strong> bajo Denominación de Origen
+                  Protegida y certificado conforme a la norma <strong>NOM-070-SCFI-2016</strong>.
+                </p>
+              </article>
+
+              <hr class="dotted-rule" />
+
+              <article class="info-block">
+                <div class="info-block__bar">· ESPECIE BOTÁNICA</div>
+                <h3>Maguey Espadín (<em>Agave angustifolia</em>)</h3>
+                <p>
+                  Cosechado en su punto exacto de maduración para capturar azúcares complejos y la expresión franca del
+                  terruño oaxaqueño en un <strong>Mezcal Artesanal Joven</strong>.
+                </p>
+              </article>
+
+              <hr class="dotted-rule" />
+
+              <article class="info-block">
+                <div class="info-block__bar"> · OFICIO SIN MÁQUINAS</div>
+                <h3>Tierra, Piedra y Cobre</h3>
+                <ul class="craft-steps">
+                  <li><strong>Cocción:</strong> Horno cónico de tierra con leña natural.</li>
+                  <li><strong>Molienda:</strong> Desgarrado lento en piedra tradicional.</li>
+                  <li><strong>Fermentación:</strong> Natural a cielo abierto con levaduras del entorno.</li>
+                  <li><strong>Destilación:</strong> En alambique de cobre a <strong>38% Alc. Vol.</strong></li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="info-col info-col--right reveal-up">
+              <!-- Grabado botánico SVG de Maguey -->
+              <div class="agave-engraving-card">
+                <svg class="agave-svg" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                  aria-label="Ilustración botánica de Agave angustifolia">
+                  <path d="M140 120V16" stroke="#2E4C3E" stroke-width="1.6" />
+                  <path d="M140 116C134 82 118 48 92 24C108 56 120 84 130 118" stroke="#2E4C3E" stroke-width="1.4"
+                    fill="rgba(46,76,62,0.1)" />
+                  <path d="M140 116C146 82 162 48 188 24C172 56 160 84 150 118" stroke="#2E4C3E" stroke-width="1.4"
+                    fill="rgba(46,76,62,0.1)" />
+                  <path d="M140 118C122 92 94 68 54 52C84 78 108 98 128 120" stroke="#637A58" stroke-width="1.35"
+                    fill="rgba(99,122,88,0.1)" />
+                  <path d="M140 118C158 92 186 68 226 52C196 78 172 98 152 120" stroke="#637A58" stroke-width="1.35"
+                    fill="rgba(99,122,88,0.1)" />
+                  <path d="M140 120C106 106 66 96 24 94C64 108 98 116 128 122" stroke="#2E4C3E" stroke-width="1.2" />
+                  <path d="M140 120C174 106 214 96 256 94C216 108 182 116 152 122" stroke="#2E4C3E"
+                    stroke-width="1.2" />
+                  <circle cx="48" cy="42" r="7" stroke="#C96426" stroke-width="1.2" stroke-dasharray="2 2" />
+                  <circle cx="48" cy="42" r="2.5" fill="#C59B43" />
+                  <circle cx="232" cy="42" r="7" stroke="#C96426" stroke-width="1.2" stroke-dasharray="2 2" />
+                  <circle cx="232" cy="42" r="2.5" fill="#C59B43" />
+                  <line x1="28" y1="126" x2="252" y2="126" stroke="#C59B43" stroke-width="1" stroke-dasharray="2 4" />
+                </svg>
+                <p class="agave-engraving-card__label"><em>Agave angustifolia</em> · Maguey Espadín</p>
+              </div>
+
+              <div class="tasting-split">
+                <div class="postcard-3d" data-card-tilt>
+                  <div class="archival-photo archival-photo--compact">
+                    <div class="archival-photo__inner">
+                      <img src="img/IMG_6080.jpg"
+                        alt="Primer plano de la botella y etiqueta Mezcal Rey Campero con flores y caballito"
+                        loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tasting-card">
+                  <div class="info-block__bar info-block__bar--terracotta">· NOTAS DE CATA</div>
+                  <dl class="tasting-list">
+                    <div>
+                      <dt>Vista</dt>
+                      <dd>Cristalino y limpio, con perla delicada al servir en caballito.</dd>
+                    </div>
+                    <div>
+                      <dt>Aroma</dt>
+                      <dd>Agave cocido, humo suave de encino, tierra húmeda y flor seca de cempasúchil.</dd>
+                    </div>
+                    <div>
+                      <dt>Paladar</dt>
+                      <dd>Entrada sedosa y equilibrada (38% Alc. Vol.), notas herbales de bosque y final limpio.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. LOS GUARDIANES DEL BOSQUE — MEDALLÓN ARQUEADO OSCURO (img/Jaguares.png)
+         ===================================================================== -->
+    <section id="guardianes" class="guardians section">
+      <div class="container">
+        <div class="label-frame paper-panel paper-panel--ivory">
+          <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+          <!-- Animación de los Jaguares Guardianes custodiando la sección -->
+          <div class="jaguar-stage" data-jaguar-video aria-hidden="true">
+            <canvas class="jaguar-stage__canvas"></canvas>
+            <video
+              class="jaguar-stage__video"
+              src="img/video_1.mp4"
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+
+          <div class="guardians__grid">
+            <!-- Medallón arqueado nocturno -->
+            <div class="guardians__medallion-wrap reveal-up">
+              <div class="postcard-3d" data-card-tilt>
+                <div class="arch-medallion">
+                  <div class="arch-medallion__inner">
+                    <img src="img/Jaguares.png"
+                      alt="Ilustración de dos Jaguares Guardianes con rostro de calavera y flores de cempasúchil custodiando el corazón de agave"
+                      loading="lazy" data-fallback-ext=".jpg" />
+                  </div>
+                </div>
+              </div>
+              <p class="photo-subtitle photo-subtitle--center">
+                <em>Emblema de los Guardianes · Edición Día de Muertos</em>
+              </p>
+            </div>
+
+            <!-- Narrativa editorial del simbolismo -->
+            <div class="guardians__text reveal-up">
+              <span class="title-banner">· SIMBOLISMO DE LA EDICIÓN</span>
+              <h2 class="section-title section-title--left">Los Guardianes del Bosque</h2>
+
+              <div class="dotted-ornament dotted-ornament--left" aria-hidden="true">
+                <span></span><i>✿</i><span></span>
+              </div>
+
+              <p class="editorial-lead">
+                En el centro de nuestra etiqueta, <strong>dos Jaguares Guardianes</strong> con rostro de calavera
+                tradicional y pétalos de cempasúchil en el pelaje custodian en silencio el corazón verde del agave.
+              </p>
+
+              <p class="editorial-body">
+                Como una ventana abierta a la noche del monte oaxaqueño, el medallón rinde tributo al tránsito
+                respetuoso entre el mundo terrenal y el recuerdo de los ancestros. Cada detalle gráfico fue pensado como
+                una ofrenda impresa: el felino serrano que protege el monte, el maguey que da sustento y la flor solar
+                que señala el camino de vuelta.
+              </p>
+
+              <div class="symbol-triad">
+                <div class="symbol-pill">
+                  <span class="symbol-pill__num">I</span>
+                  <h4>Jaguares Nahuales</h4>
+                  <p>Guardianes gemelos de la noche y el bosque.</p>
+                </div>
+                <div class="symbol-pill">
+                  <span class="symbol-pill__num">II</span>
+                  <h4>Calavera Central</h4>
+                  <p>Memoria solemne de quienes nos precedieron.</p>
+                </div>
+                <div class="symbol-pill">
+                  <span class="symbol-pill__num">III</span>
+                  <h4>Cempasúchil</h4>
+                  <p>Sendero de luz terracota hacia el altar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. EL RITUAL Y GALERÍA DEL BOSQUE Y EL AGUA
+            Ritual: IMG_6074, _DSC9336
+            Galería (6 fotos): IMG_6072, IMG_6094, IMG_6104, IMG_6083, IMG_6089, _DSC9362
+         ===================================================================== -->
+    <section id="cronica" class="chronicle section">
+      <div class="container">
+        <div class="label-frame paper-panel paper-panel--ivory">
+          <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+          <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+          <!-- Animación de los Jaguares Guardianes caminando sobre el pergamino -->
+          <div class="jaguar-stage" data-jaguar-video aria-hidden="true">
+            <canvas class="jaguar-stage__canvas"></canvas>
+            <video
+              class="jaguar-stage__video"
+              src="img/video_1.mp4"
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+
+          <header class="section-head reveal-up">
+            <span class="title-banner">· EL BOSQUE Y EL AGUA</span>
+            <h2 class="section-title">El Ritual y la Ofrenda</h2>
+            <p class="section-intro">
+              Entre el encaje borgoña, la corteza del bosque y la quietud del lago: el escenario donde cobra sentido
+              esta edición.
+            </p>
+          </header>
+
+          <!-- Díptico del Ritual con subtítulos editoriales -->
+          <div class="ritual-diptych">
+            <div class="ritual-diptych__left reveal-up" data-parallax-y="-18">
+              <div class="postcard-3d" data-card-tilt>
+                <figure class="archival-photo">
+                  <div class="archival-photo__inner">
+                    <img src="img/IMG_6074.jpg"
+                      alt="Mano con manga de encaje vino tinto sosteniendo la botella de Mezcal Rey Campero junto a flores y caballitos"
+                      loading="lazy" />
+                  </div>
+                  <figcaption class="photo-subtitle">
+                    <em>El gesto pausado de servir en la ofrenda</em>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="ritual-diptych__center reveal-up">
+              <p class="kicker-tag">El Ritual en el Bosque</p>
+              <h3>Compartir con la tierra y con la memoria</h3>
+              <hr class="dotted-rule" />
+              <p>
+                En Día de Muertos, servir mezcal es un acto de pausa. Antes de llevar el caballito a los labios, el
+                aroma de agave cocido, tierra húmeda y cempasúchil se eleva entre los árboles como invitación
+                silenciosa.
+              </p>
+              <p>
+                Con su perfil equilibrado de <strong>38% Alc. Vol.</strong>, este Espadín Joven de <strong>700
+                  ml</strong> fue concebido para acompañar el diálogo lento alrededor de la ofrenda.
+              </p>
+              <blockquote class="botanical-quote">
+                “El papel guarda el grabado; la tierra guarda el agave; la memoria guarda el nombre de quienes vuelven.”
+              </blockquote>
+            </div>
+
+            <div class="ritual-diptych__right reveal-up" data-parallax-y="18">
+              <div class="postcard-3d" data-card-tilt>
+                <figure class="archival-photo">
+                  <div class="archival-photo__inner">
+                    <img src="img/_DSC9336.jpg"
+                      alt="Retrato editorial en el bosque sosteniendo la botella Mezcal Rey Campero Edición Día de Muertos"
+                      loading="lazy" />
+                  </div>
+                  <figcaption class="photo-subtitle">
+                    <em>Espíritu del bosque entre árboles antiguos</em>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="dotted-ornament" aria-hidden="true">
+            <span></span><i>❖</i><span></span>
+          </div>
+
+          <!-- Galería de 6 fotografías con subtítulos poéticos en cursiva -->
+          <div class="album-grid">
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="0"
+                aria-label="Ampliar: Altar de piedra y flor de ofrenda">
+                <div class="album-card__photo">
+                  <img src="img/IMG_6072.jpg"
+                    alt="Botella Mezcal Rey Campero Edición Especial Día de Muertos en altar de piedra con caballitos y flores"
+                    loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Altar de piedra y flor de ofrenda</em>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="1"
+                aria-label="Ampliar: Ocaso sobre el agua quieta">
+                <div class="album-card__photo">
+                  <img src="img/IMG_6094.jpg"
+                    alt="Botella Mezcal Rey Campero sobre el pasto con reflejo dorado en el lago" loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Ocaso sobre el agua quieta</em>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="2"
+                aria-label="Ampliar: Sombra y silencio del bosque">
+                <div class="album-card__photo">
+                  <img src="img/IMG_6104.jpg" alt="Mezcal Rey Campero Edición Día de Muertos en el bosque"
+                    loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Sombra y silencio del bosque</em>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="3"
+                aria-label="Ampliar: Madera envejecida a la orilla">
+                <div class="album-card__photo">
+                  <img src="img/IMG_6083.jpg" alt="Mezcal Rey Campero sobre madera frente al lago" loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Madera envejecida a la orilla</em>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="4"
+                aria-label="Ampliar: Tierra húmeda y hoja seca">
+                <div class="album-card__photo">
+                  <img src="img/IMG_6089.jpg" alt="Mezcal Rey Campero sobre tierra húmeda y hojas secas"
+                    loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Tierra húmeda y hoja seca</em>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="album-card reveal-card" data-card-tilt>
+              <button type="button" class="album-card__btn" data-album-index="5"
+                aria-label="Ampliar: Roca florida de ofrenda">
+                <div class="album-card__photo">
+                  <img src="img/_DSC9362.jpg" alt="Mezcal Rey Campero sobre roca rodeado de flores de Día de Muertos"
+                    loading="lazy" />
+                </div>
+                <figcaption class="album-card__sub">
+                  <em>Roca florida de ofrenda</em>
+                </figcaption>
+              </button>
+            </figure>
+          </div>
+
+          <!-- Llamado a la acción sobrio en verde agave -->
+          <div class="edition-cta reveal-up">
+            <p class="kicker-tag">Edición Conmemorativa · Botella Única de 700 ml</p>
+            <h3>Reserva tu ejemplar del Lote L 004 26</h3>
+            <p>
+              Mezcal Artesanal Joven Espadín (<em>Agave angustifolia</em>) · 38% Alc. Vol. · Destilado en Oaxaca,
+              México.
+            </p>
+            <button type="button" class="btn btn--green" data-open-reserve>Solicitar Edición Limitada</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MODAL DE RESERVA EN PAPEL PERGAMINO
+       ===================================================================== -->
+  <div id="reserve-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__sheet label-frame">
+      <button type="button" class="modal__close" data-close-modal aria-label="Cerrar solicitud">✕</button>
+
+      <div id="reserve-form-wrap">
+        <span class="title-banner">SOLICITUD DE LOTE · L 004 26</span>
+        <h3 id="reserve-modal-title" class="modal__title">Solicitar Edición Limitada</h3>
+        <p class="modal__intro">
+          Botella única de <strong>700 ml · 38% Alc. Vol.</strong> (Espadín Joven · <em>Agave angustifolia</em>).
+          Completa el registro para confirmar disponibilidad.
+        </p>
+
+        <form id="reserve-form" class="parchment-form">
+          <div class="field">
+            <label for="f-name">Nombre completo</label>
+            <input type="text" id="f-name" name="name" required autocomplete="name" placeholder="Ej. Elena Vásquez" />
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-email">Correo electrónico</label>
+              <input type="email" id="f-email" name="email" required autocomplete="email"
+                placeholder="elena@correo.com" />
+            </div>
+            <div class="field">
+              <label for="f-qty">Botellas (700 ml)</label>
+              <select id="f-qty" name="qty">
+                <option value="1">1 botella</option>
+                <option value="2">2 botellas</option>
+                <option value="3">3 botellas</option>
+                <option value="6">6 botellas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-city">Ciudad y estado</label>
+            <input type="text" id="f-city" name="city" required placeholder="Oaxaca de Juárez, Oaxaca" />
+          </div>
+
+          <div class="field">
+            <label for="f-note">Dedicatoria para la ofrenda (opcional)</label>
+            <textarea id="f-note" name="note" rows="2" placeholder="Para recordar con cariño..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--green btn--full">Confirmar Solicitud</button>
+        </form>
+      </div>
+
+      <div id="reserve-done-wrap" class="reserve-done" hidden>
+        <span class="title-banner">SOLICITUD RECIBIDA</span>
+        <h3>Reserva Confirmada</h3>
+        <p id="reserve-done-text"></p>
+        <button type="button" class="btn btn--outline" data-close-modal>Volver a la página</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX EDITORIAL LIMPIO EN PAPEL MARFIL
+       ===================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía" hidden>
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <button type="button" class="lightbox__close" data-close-lightbox aria-label="Cerrar visor">✕</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lb-prev"
+      aria-label="Fotografía anterior">‹</button>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lb-next"
+      aria-label="Fotografía siguiente">›</button>
+
+    <figure class="lightbox__sheet">
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-caption" class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- =====================================================================
+       7. FOOTER DE ETIQUETA (ENMARCADO CON LÍNEA PUNTEADA)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-frame">
+        <div class="footer-frame__top">
+          <div>
+            <h2 class="footer-frame__brand">MEZCAL REY CAMPERO</h2>
+            <p class="footer-frame__house">Destiladora de Mezcal Sánchez y Asociados</p>
+            <p class="footer-frame__place">Oaxaca de Juárez, Oaxaca · Hecho en México</p>
+          </div>
+
+          <div class="footer-frame__specs">
+            <p><strong>Mezcal Artesanal Joven</strong> · Espadín (<em>Agave angustifolia</em>)</p>
+            <p>700 ml · 38% Alc. Vol. · NOM-070-SCFI-2016 · Lote L 004 26</p>
+            <p>Denominación de Origen Protegida</p>
+          </div>
+        </div>
+
+        <hr class="dotted-rule" />
+
+        <div class="footer-frame__legal">
+          <p class="footer-frame__warning">
+            EL ABUSO EN EL CONSUMO DE ESTE PRODUCTO ES NOCIVO PARA LA SALUD
+          </p>
+          <p class="footer-frame__origin">
+            HECHO EN MÉXICO · DENOMINACIÓN DE ORIGEN PROTEGIDA · OAXACA DE JUÁREZ, OAXACA
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CDN: Three.js + GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Scripts locales -->
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
